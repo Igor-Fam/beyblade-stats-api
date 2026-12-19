@@ -44,13 +44,6 @@ export class BattleService {
             data.entries.map((entry) => getComboFromEntry(entry))
         );
 
-        const finishTypePoints = {
-            "SPIN": 1,
-            "OVER": 2,
-            "BURST": 2,
-            "XTREME": 1 // This is the simplified internal logic
-        }
-
         // Standard points based on official Beyblade X rules
         const pointsMapping: Record<string, number> = {
             "SPIN": 1,
