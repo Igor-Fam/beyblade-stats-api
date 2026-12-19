@@ -34,6 +34,17 @@ const translations = {
     auth_synced: '✓ Synced',
     auth_sync_error: 'Error {status} syncing',
 
+    // Login View
+    login_subtitle: 'Alpha',
+    login_welcome: 'This is an exclusive early testing build. To access the statistics dashboard and battle logger, sign in with your authorized Google account.',
+    login_google_btn: 'Sign in with Google',
+    login_footer_note: 'Secure access via Google OAuth for testing. Your local data remains safe on your device.',
+    login_denied_title: 'Restricted Access',
+    login_denied_msg_before: 'Your email',
+    login_denied_msg_after: 'is not on the list of authorized testers for this Alpha version of the app.',
+    login_denied_hint: 'Request permission from the app administrator or sign in using another authorized account.',
+    login_switch_account: 'Switch Account / Sign Out',
+
     // Status/Toasts
     status_select_stadium: 'Please select a stadium!',
     status_select_lines: 'Please select a line for both combos!',
@@ -192,6 +203,17 @@ const translations = {
     auth_sync_title: 'Sincronizar batalhas com a nuvem',
     auth_synced: '✓ Sincronizado',
     auth_sync_error: 'Erro {status} ao sincronizar',
+
+    // Login View
+    login_subtitle: 'Alpha',
+    login_welcome: 'Esta é uma versão inicial de testes exclusiva. Para acessar o painel de estatísticas e registro de batalhas, faça login com sua conta Google autorizada.',
+    login_google_btn: 'Entrar com Google',
+    login_footer_note: 'Acesso seguro via Google OAuth de teste. Seus dados locais permanecem seguros em seu dispositivo.',
+    login_denied_title: 'Acesso Restrito',
+    login_denied_msg_before: 'Seu e-mail',
+    login_denied_msg_after: 'não está na lista de testadores autorizados para esta versão Alfa do aplicativo.',
+    login_denied_hint: 'Solicite permissão ao administrador do aplicativo ou faça login usando outra conta autorizada.',
+    login_switch_account: 'Trocar de Conta / Sair',
 
     // Status/Toasts
     status_select_stadium: 'Por favor, selecione uma arena!',
