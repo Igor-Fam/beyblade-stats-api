@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Home, Swords, BarChart3, History } from 'lucide-react';
 import { useTranslation } from '../lib/i18n';
@@ -12,9 +12,15 @@ export default function Sidebar() {
   const location = useLocation();
   const { t, lang, setLanguage } = useTranslation();
 
-  useState(() => {
-    fetchDatabaseHealth().then(h => setDbEnv(h.env));
-  });
+  useEffect(() => {
+    let active = true;
+    fetchDatabaseHealth().then(h => {
+      if (active) setDbEnv(h.env);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const toggleSidebar = () => setIsOpen(!isOpen);
 
