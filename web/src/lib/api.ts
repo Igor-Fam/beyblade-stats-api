@@ -105,7 +105,7 @@ export async function fetchDatabaseHealth(): Promise<{ status: string, env: 'pro
     if (!res.ok) throw new Error('Health check failed');
     const data = await res.json();
     return { status: data.status || 'ok', env: data.env || 'production' };
-  } catch (err) {
+  } catch {
     return { status: 'offline', env: 'production' };
   }
 }

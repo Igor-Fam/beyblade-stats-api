@@ -94,4 +94,31 @@ describe('StatsService (Colley Rating - Unit Test with Mocks)', () => {
         expect(statsA?.bp).toBe(700);
         expect(statsB?.bp).toBe(300);
     });
+
+    it('should place parts with zero matches at the bottom regardless of default BP', async () => {
+        (prisma.part.findMany as jest.Mock).mockImplementation(async (args: any) => {
+            if (args?.where?.partType?.name === 'LOCK_CHIP') return [];
+            return [
+                { id: 3, name: 'Unused Blade', partType: { name: 'Blade' }, battleEntries: [] },
+                { id: 2, name: 'Hell Scythe',  partType: { name: 'Blade' }, battleEntries: [] },
+                { id: 1, name: 'Dran Sword',   partType: { name: 'Blade' }, battleEntries: [] },
+            ];
+        });
+
+        (prisma.battle.findMany as jest.Mock).mockResolvedValue([
+            {
+                id: 1,
+                createdAt: new Date('2024-01-01'),
+                entries: [
+                    { finishType: 'SPIN', points:  1, parts: [{ partId: 1 }] },
+                    { finishType: 'SPIN', points: -1, parts: [{ partId: 2 }] },
+                ],
+            },
+        ]);
+
+        const stats = await statsService.getPartsList();
+
+        // Winner (625) first, loser (375) second, unused part (default 500) last
+        expect(stats.map(p => p.id)).toEqual([1, 2, 3]);
+    });
 });

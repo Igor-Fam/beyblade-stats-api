@@ -434,7 +434,7 @@ export class StatsService {
         return statsArray.sort((a, b) => {
             if (a.totalMatches === 0 && b.totalMatches === 0) return 0;
             if (a.totalMatches === 0) return 1;
-            if (a.totalMatches === 0) return -1;
+            if (b.totalMatches === 0) return -1;
             return b.bp - a.bp;
         });
     }
