@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { AlertTriangle, LogOut, Lock } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
+import { useTranslation } from '../lib/i18n';
 import styles from './LoginView.module.css';
 
 interface LoginViewProps {
@@ -9,6 +10,7 @@ interface LoginViewProps {
 
 export default function LoginView({ isUnauthorized = false }: LoginViewProps) {
   const { login, logout, user } = useAuth();
+  const { t } = useTranslation();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleLogin = async () => {
@@ -36,20 +38,20 @@ export default function LoginView({ isUnauthorized = false }: LoginViewProps) {
         <div className={`${styles.card} ${styles.deniedCard}`}>
           <div className={styles.deniedAlert}>
             <AlertTriangle size={48} />
-            <h2>Acesso Restrito</h2>
+            <h2>{t('login_denied_title')}</h2>
           </div>
 
           <p className={styles.deniedMsg}>
-            Seu e-mail <span className={styles.emailBadge}>{user.email}</span> não está na lista de testadores autorizados para esta versão Alfa do aplicativo.
+            {t('login_denied_msg_before')} <span className={styles.emailBadge}>{user.email}</span> {t('login_denied_msg_after')}
           </p>
 
           <p className={styles.welcomeText}>
-            Solicite permissão ao administrador do aplicativo ou faça login usando outra conta autorizada.
+            {t('login_denied_hint')}
           </p>
 
           <button className={styles.switchAccountBtn} onClick={handleLogout}>
             <LogOut size={18} />
-            <span>Trocar de Conta / Sair</span>
+            <span>{t('login_switch_account')}</span>
           </button>
         </div>
       </div>
@@ -61,11 +63,11 @@ export default function LoginView({ isUnauthorized = false }: LoginViewProps) {
       <div className={styles.card}>
         <div className={styles.logoArea}>
           <h1 className={styles.logoTitle}>BX Stats</h1>
-          <span className={styles.logoSubtitle}>Alpha</span>
+          <span className={styles.logoSubtitle}>{t('login_subtitle')}</span>
         </div>
 
         <p className={styles.welcomeText}>
-          Esta é uma versão inicial de testes exclusiva. Para acessar o painel de estatísticas e registro de batalhas, faça login com sua conta Google autorizada.
+          {t('login_welcome')}
         </p>
 
         {isSubmitting ? (
@@ -90,7 +92,7 @@ export default function LoginView({ isUnauthorized = false }: LoginViewProps) {
                 d="M12 24c3.24 0 5.973-1.077 7.964-2.927l-3.927-3.19c-1.1.737-2.5 1.182-4.037 1.182-3.11 0-5.75-2.1-6.7-4.936l-4.007 3.136C3.267 21.29 7.324 24 12 24z"
               />
             </svg>
-            <span>Entrar com Google</span>
+            <span>{t('login_google_btn')}</span>
           </button>
         )}
 
@@ -98,7 +100,7 @@ export default function LoginView({ isUnauthorized = false }: LoginViewProps) {
 
         <p className={styles.footerText}>
           <Lock size={12} style={{ marginRight: '4px', verticalAlign: 'middle' }} />
-          Acesso seguro via Google OAuth de teste. Seus dados locais permanecem seguros em seu dispositivo.
+          {t('login_footer_note')}
         </p>
       </div>
     </div>
