@@ -56,7 +56,7 @@ export async function syncBattles(req: Request, res: Response): Promise<void> {
                             lineId: entry.lineId,
                             finishType: entry.finishType,
                             points: entry.points,
-                            comboHash: entry.partIds.slice().sort().join('-'),
+                            comboHash: entry.partIds.slice().sort((a, b) => a - b).join('-'),
                             parts: {
                                 create: entry.partIds.map(partId => ({ partId }))
                             }
